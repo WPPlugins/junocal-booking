@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "junocal/booking",
+	"version": "1.0.0",
+	"title": "Junocal Booking",
+	"category": "embed",
+	"icon": "calendar-alt",
+	"description": "Show your Junocal booking page, schedule, courses, packs, memberships, appointments or lead form.",
+	"keywords": [ "booking", "schedule", "classes", "appointments", "yoga", "pilates", "dance", "fitness" ],
+	"textdomain": "junocal-booking",
+	"attributes": {
+		"studio": {
+			"type": "string",
+			"default": ""
+		},
+		"view": {
+			"type": "string",
+			"enum": [ "booking", "schedule", "courses", "packs", "memberships", "appointments", "enquiry" ],
+			"default": "booking"
+		},
+		"days": {
+			"type": "number",
+			"default": 7
+		},
+		"theme": {
+			"type": "string",
+			"enum": [ "light", "dark" ],
+			"default": "light"
+		},
+		"navigation": {
+			"type": "string",
+			"enum": [ "new-tab", "same-tab" ],
+			"default": "new-tab"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"example": {
+		"attributes": {
+			"view": "schedule"
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./editor.css"
+}

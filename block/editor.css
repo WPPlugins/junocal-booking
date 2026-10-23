@@ -1,0 +1,25 @@
+.junocal-booking-placeholder .junocal-booking-placeholder__wordmark {
+	display: block;
+	width: 90px;
+	height: auto;
+	margin-right: 8px;
+}
+
+.junocal-booking-placeholder__body {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+}
+
+.junocal-booking-placeholder__body p {
+	margin: 0;
+}
+
+.junocal-booking-placeholder__summary {
+	font-weight: 600;
+}
+
+.junocal-booking-placeholder__note {
+	color: #757575;
+}
