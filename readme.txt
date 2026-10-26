@@ -1,28 +1,41 @@
-=== Junocal Booking ===
+=== Junocal Booking – Class Schedule for Solo Instructors and Studios ===
 Contributors: junocal
-Tags: booking, class schedule, yoga, pilates, dance
+Tags: class booking, class schedule, yoga, fitness, dance
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add your Junocal booking page, class schedule, courses, packs, memberships or appointments to any page with a block or a shortcode.
+Class booking for yoga, pilates, dance, fitness and music. Shows your Junocal schedule, courses, packs and memberships. Needs a Junocal account.
 
 == Description ==
 
-Junocal Booking puts your Junocal booking widget on your WordPress site without pasting code. Clients browse your live schedule and offerings on your site and book in a few taps. Registration and payment run on your secure Junocal booking page.
+Junocal Booking is a free class booking and scheduling plugin for solo instructors and studios that teach yoga, pilates, barre, dance, fitness, personal training and music lessons. It puts your live class timetable on any WordPress page. Clients book classes, courses and appointments, buy class packs and memberships, and join the waitlist when a class is full. Payments go to your own Stripe account. You need a Junocal account.
 
-[Junocal](https://junocal.com) is booking and business software for studios, gyms, clubs and instructors, from yoga, pilates, barre and dance to fitness, personal training and music lessons. Payments go to your own Stripe account.
+There's no code to paste. Add the Junocal Booking block, or the `[junocal]` shortcode in the classic editor, a widget area or Elementor. Clients browse your timetable on your site and book in a few taps. Registration and payment run on your secure Junocal booking page.
+
+[Junocal](https://junocal.com) runs the bookings behind the plugin: your timetable, class capacity, credits, renewals, reminders, waivers, check-in and payments. There's no marketplace, so no commission on your bookings. Bookings and card details aren't stored in your WordPress database, so there's nothing extra to back up or secure.
+
+= Who it's for =
+
+* **Yoga studios:** weekly classes, intro offers, class packs, memberships students can pause, and teacher training sold as a course.
+* **Pilates and barre studios:** clients pick their reformer or their spot at the barre, with drop-ins, packs and memberships, plus privates and duets.
+* **Dance studios and schools:** term courses, kids' classes booked by parents, and adult drop-ins with class packs.
+* **Fitness studios and gyms:** spin, HIIT and strength classes where members pick a bike or station, with intro offers, memberships and waitlists.
+* **Personal trainers:** 1:1 and small-group sessions, session packs and coaching memberships.
+* **Music teachers and schools:** weekly lessons, term enrollment and lesson packs.
+
+It works the same for one instructor with a weekly class and for a studio with several rooms or locations.
 
 = What you can show =
 
 * **Full booking page:** everything you offer, with a shared cart.
-* **Schedule:** upcoming classes with live booking and waitlists, from 1 to 30 days ahead.
-* **Courses:** courses and programs open for enrolment.
+* **Class schedule:** a timetable of upcoming classes, 1 to 30 days ahead, with live booking and waitlists.
+* **Courses:** courses and programs open for enrollment.
 * **Class packs** and **memberships,** with prices and purchase buttons.
-* **Appointments:** your services and available times.
+* **Appointments:** your services and available times, for one-to-one sessions such as personal training or music lessons.
 * **Lead form:** enquiries go straight to Leads in Junocal.
 
 = How it works =
@@ -56,21 +69,49 @@ Example: `[junocal view="schedule" days="14" theme="dark"]`
 
 == Frequently Asked Questions ==
 
+= Is this a class booking plugin for yoga, pilates and fitness studios? =
+
+Yes. Junocal Booking shows your class timetable with class capacity, waitlists, class packs, memberships and courses. Pilates and barre studios can let clients pick their reformer or spot. Solo instructors and studios also use it for dance, personal training and music lessons.
+
 = Do I need a Junocal account? =
 
 Yes. The plugin shows your booking page from Junocal, where you manage classes, prices and bookings.
 
-= Is Junocal free? =
+= Can I show a class timetable on my site? =
 
-You can try Studio free for 14 days without a card. Plans and prices are at [junocal.com/pricing](https://junocal.com/pricing). The plugin itself is free.
+Yes. Choose Schedule in the block settings, or use `[junocal view="schedule"]`. It lists upcoming classes from 1 to 30 days ahead (7 by default), and clients book straight from it.
+
+= Can clients join a waitlist when a class is full? =
+
+Yes. The schedule shows live availability, and clients can join the waitlist for a full class.
+
+= Can clients buy class packs and memberships? =
+
+Yes. Show your full booking page, or just your packs or memberships. Clients buy them and book classes with their credits, and memberships renew through your own Stripe account.
+
+= Does it work for gyms, personal trainers and music teachers? =
+
+Yes. Members can pick a bike or station for a class. Choose Appointments to show your services and available times, so clients can book one-to-one sessions such as personal training or music lessons.
+
+= Can clients sign up for courses? =
+
+Yes. Choose Courses to list the courses and programs open for enrollment. Clients sign up and pay on your Junocal booking page.
+
+= Can parents book classes for their children? =
+
+Yes. A parent books each child from one account, and every booking names the child.
+
+= Does it work with Elementor? =
+
+Yes. Use the `[junocal]` shortcode in Elementor's Shortcode widget, or the Junocal Booking block in the block editor.
+
+= Is Junocal Booking free? =
+
+The plugin is free. You can try Studio free for 14 days without a card. Junocal's paid plans are $15 (Starter), $29 (Studio) and $69 (Growth) a month, month-to-month, with no Junocal transaction fee. The Free plan has no monthly price and a 4% fee on payments. Stripe's processing fees apply on every plan. See [junocal.com/pricing](https://junocal.com/pricing).
 
 = Where do payments go? =
 
 To your own Stripe account. Junocal never holds your money.
-
-= Can I show only my schedule? =
-
-Yes. Choose Schedule in the block settings, or use `[junocal view="schedule"]`.
 
 = Will it slow down my site? =
 
@@ -94,9 +135,14 @@ Ask in this plugin's support forum, or contact the Junocal team at [junocal.com/
 
 == Screenshots ==
 
-1. The Junocal Booking block in the editor, with its settings.
-2. A booking page on a WordPress site.
-3. Settings → Junocal Booking.
+1. Class booking for solo instructors and studios, on your WordPress site.
+2. The Junocal Booking block in the editor, with its settings.
+3. Your schedule on your site, with places left on every class.
+4. Clients pick a spot and pay in a few taps.
+5. Class packs, memberships and waitlists.
+6. The shortcode, for the classic editor and widget areas.
+7. Payments go straight to your Stripe account.
+8. Plan your week and check clients in.
 
 == External services ==
 
@@ -115,10 +161,16 @@ This plugin shows a booking widget provided by Junocal, so it connects to Junoca
 
 == Changelog ==
 
+= 1.0.1 =
+* The block editor shows Junocal's new logo.
+
 = 1.0.0 =
 * First release: the Junocal Booking block, the `[junocal]` shortcode and the settings page.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Shows Junocal's new logo in the block editor.
 
 = 1.0.0 =
 First release.

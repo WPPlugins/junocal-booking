@@ -170,7 +170,7 @@
 					{
 						className: 'junocal-booking-placeholder',
 						icon: data.wordmark
-							? el( 'img', { className: 'junocal-booking-placeholder__wordmark', src: data.wordmark, alt: 'Junocal', width: 90, height: 20 } )
+							? el( 'img', { className: 'junocal-booking-placeholder__wordmark', src: data.wordmark, alt: 'Junocal', width: 90, height: 27 } )
 							: 'calendar-alt',
 						label: data.wordmark ? __( 'Booking', 'junocal-booking' ) : __( 'Junocal Booking', 'junocal-booking' ),
 					},
