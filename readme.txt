@@ -4,7 +4,7 @@ Tags: class booking, class schedule, yoga, fitness, dance
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,13 +41,14 @@ It works the same for one instructor with a weekly class and for a studio with s
 = How it works =
 
 1. Add your booking link under Settings → Junocal Booking.
-2. Add the Junocal Booking block to a page and choose what to show. In the classic editor or a widget area, use the `[junocal]` shortcode.
+2. Add the Junocal Booking block to a page and choose what to show. The editor shows a live preview of your widget as you change its settings. In the classic editor or a widget area, use the `[junocal]` shortcode.
+3. Match it to your site under Appearance: button colour, background, corners, font, list or cards, and whether your studio name shows. For the full booking page, you can choose its tabs and which one opens first.
 
 The widget follows your Junocal settings, so prices, availability, booking rules and branding stay in one place. Each widget also includes a plain booking link that search engines can read and that works without JavaScript.
 
 You can show an "Online booking by Junocal" credit link under the widget. It is off until you turn it on.
 
-You need a Junocal account. [Try Studio free for 14 days](https://junocal.com/signup).
+You need a Junocal account. [Try Studio free for 14 days](https://junocal.com/signup?utm_source=wordpress_org&utm_medium=referral).
 
 == Installation ==
 
@@ -64,8 +65,13 @@ You need a Junocal account. [Try Studio free for 14 days](https://junocal.com/si
 * `days`: for the schedule, how many days to show, from 1 to 30. The default is 7.
 * `theme`: light or dark.
 * `navigation`: new-tab (the default) opens checkout in a new tab. same-tab continues in the same tab.
+* `header`: hide (the default) or show, to show your studio name above the widget.
+* `layout` and `density`: for a single section, list or cards, and comfortable or compact.
+* `radius`: soft (the default), square or round corners. `font`: sans or serif.
+* `accent` and `background`: a button colour and a background colour as hex, such as `#1F5A43`. The background can also be `transparent`.
+* `sections`, `start` and `catalog`: for the full booking page, which tabs to show in order (schedule, appointments, courses, pricing, store, about), which one opens first, and `catalog="unified"` to show classes and courses together.
 
-Example: `[junocal view="schedule" days="14" theme="dark"]`
+Examples: `[junocal view="schedule" days="14" theme="dark"]` and `[junocal view="packs" layout="cards" accent="#1F5A43"]`
 
 == Frequently Asked Questions ==
 
@@ -107,7 +113,7 @@ Yes. Use the `[junocal]` shortcode in Elementor's Shortcode widget, or the Junoc
 
 = Is Junocal Booking free? =
 
-The plugin is free. You can try Studio free for 14 days without a card. Junocal's paid plans are $15 (Starter), $29 (Studio) and $69 (Growth) a month, month-to-month, with no Junocal transaction fee. The Free plan has no monthly price and a 4% fee on payments. Stripe's processing fees apply on every plan. See [junocal.com/pricing](https://junocal.com/pricing).
+The plugin is free. You can try Studio free for 14 days without a card. Junocal's paid plans are $15 (Starter), $29 (Studio) and $69 (Growth) a month, month-to-month, with no Junocal transaction fee. The Free plan has no monthly price and a 4% fee on payments. Stripe's processing fees apply on every plan. See [junocal.com/pricing](https://junocal.com/pricing?utm_source=wordpress_org&utm_medium=referral).
 
 = Where do payments go? =
 
@@ -136,7 +142,7 @@ Ask in this plugin's support forum, or contact the Junocal team at [junocal.com/
 == Screenshots ==
 
 1. Class booking for solo instructors and studios, on your WordPress site.
-2. The Junocal Booking block in the editor, with its settings.
+2. The Junocal Booking block in the editor, with a live preview and its settings.
 3. Your schedule on your site, with places left on every class.
 4. Clients pick a spot and pay in a few taps.
 5. Class packs, memberships and waitlists.
@@ -150,6 +156,7 @@ This plugin shows a booking widget provided by Junocal, so it connects to Junoca
 
 **Junocal (junocal.com)** shows your schedule, offerings and booking forms.
 
+* In the block editor, the block shows a live preview of your widget, so the editor's browser loads your booking page from junocal.com in a frame. Junocal receives that browser's IP address and browser details.
 * When a page with a widget loads, the visitor's browser loads the widget script from `https://junocal.com/widget.js` and your booking page from junocal.com in a frame. Junocal receives the visitor's IP address, browser details and the page address, as far as the browser's referrer policy allows. For the lead form, it also receives any `utm_source`, `utm_medium` and `utm_campaign` values in the page address. The widget's markup also tells Junocal that it was added by this WordPress plugin.
 * When a visitor books, buys or sends an enquiry, Junocal receives what they enter, such as their name, email address and booking details, to handle it for you.
 * So a visitor can return to an unfinished payment, the widget keeps a short-lived order reference in that browser tab's session storage.
@@ -161,6 +168,14 @@ This plugin shows a booking widget provided by Junocal, so it connects to Junoca
 
 == Changelog ==
 
+= 1.0.2 =
+* The block shows a live preview of your widget in the editor, updating as you change its settings.
+* New Appearance settings: button colour, background, corners, font style, list or cards, spacing and showing your studio name. The shortcode takes the same options.
+* For the full booking page, choose which tabs show, in what order, and which one opens first.
+* Separate inserter entries for the schedule, courses, class packs, memberships, appointments and lead form.
+* The credit line sits centred under the widget, and its link and the fallback booking link open in a new tab when checkout does.
+* Links from the plugin and this page back to Junocal now say where they came from, so Junocal can see sign-ups from WordPress.
+
 = 1.0.1 =
 * The block editor shows Junocal's new logo.
 
@@ -168,6 +183,9 @@ This plugin shows a booking widget provided by Junocal, so it connects to Junoca
 * First release: the Junocal Booking block, the `[junocal]` shortcode and the settings page.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Adds a live preview in the editor, appearance settings and booking page tab choices. Existing widgets look the same until you change them.
 
 = 1.0.1 =
 Shows Junocal's new logo in the block editor.

@@ -191,7 +191,7 @@ function junocal_booking_render_settings_page() {
 
 		<h2><?php esc_html_e( 'Add the widget to a page', 'junocal-booking' ); ?></h2>
 		<p><?php esc_html_e( 'In the block editor, add the Junocal Booking block and choose what to show in its settings. In the classic editor or a widget area, use the shortcode:', 'junocal-booking' ); ?></p>
-		<p><code>[junocal]</code> <code>[junocal view="schedule" days="14"]</code></p>
+		<p><code>[junocal]</code> <code>[junocal view="schedule" days="14"]</code> <code>[junocal view="packs" layout="cards" accent="#1F5A43"]</code></p>
 		<table class="widefat striped" style="max-width:52rem">
 			<thead>
 				<tr>
@@ -229,6 +229,31 @@ function junocal_booking_render_settings_page() {
 					<td><code>navigation</code></td>
 					<td><?php esc_html_e( 'new-tab (default) opens checkout in a new tab. same-tab continues in the same tab.', 'junocal-booking' ); ?></td>
 				</tr>
+				<tr>
+					<td><code>header</code></td>
+					<td><?php esc_html_e( 'hide (default) or show, to show your studio name above the widget.', 'junocal-booking' ); ?></td>
+				</tr>
+				<tr>
+					<td><code>layout</code>, <code>density</code></td>
+					<td><?php esc_html_e( 'For a single section, not the full booking page: list (default) or cards, and comfortable (default) or compact.', 'junocal-booking' ); ?></td>
+				</tr>
+				<tr>
+					<td><code>radius</code>, <code>font</code></td>
+					<td><?php esc_html_e( 'Corners: soft (default), square or round. Font: sans (default) or serif.', 'junocal-booking' ); ?></td>
+				</tr>
+				<tr>
+					<td><code>accent</code>, <code>background</code></td>
+					<td><?php esc_html_e( 'A button colour and a background colour as hex, like #1F5A43. The background can also be transparent. Leave them out to use your studio colours.', 'junocal-booking' ); ?></td>
+				</tr>
+				<tr>
+					<td><code>sections</code>, <code>start</code>, <code>catalog</code></td>
+					<td>
+						<?php
+						/* translators: %s: the list of booking page tab values. */
+						echo esc_html( sprintf( __( 'For the full booking page: which tabs to show, in order, from %s; which one opens first; and catalog="unified" to show classes and courses together. Leave them out to follow your booking page layout.', 'junocal-booking' ), implode( ', ', array_keys( junocal_booking_sections() ) ) ) );
+						?>
+					</td>
+				</tr>
 			</tbody>
 		</table>
 
@@ -236,7 +261,7 @@ function junocal_booking_render_settings_page() {
 
 		<p>
 			<?php esc_html_e( 'New to Junocal?', 'junocal-booking' ); ?>
-			<a href="https://junocal.com/signup" target="_blank" rel="noopener noreferrer">
+			<a href="https://junocal.com/signup?utm_source=wordpress_plugin&amp;utm_medium=plugin" target="_blank" rel="noopener noreferrer">
 				<?php esc_html_e( 'Try Studio free for 14 days', 'junocal-booking' ); ?>
 				<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'junocal-booking' ); ?></span>
 			</a>

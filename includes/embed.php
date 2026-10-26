@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Paths on junocal.com that are Junocal's own pages, not studio booking pages.
  */
-const JUNOCAL_BOOKING_RESERVED_PATHS = array( 'about', 'accept', 'admin', 'api', 'app', 'auth', 'blog', 'c', 'claim', 'compare', 'contact', 'features', 'help', 'integrations', 'login', 'onboarding', 'ops', 'p', 'pricing', 'privacy', 'r', 'signup', 'staff', 'support', 'terms', 'u', 'w' );
+const JUNOCAL_BOOKING_RESERVED_PATHS = array( 'about', 'accept', 'account', 'admin', 'ai', 'alternatives', 'api', 'app', 'au', 'auth', 'blog', 'brand-lab', 'c', 'changelog', 'claim', 'compare', 'contact', 'downloads', 'embed', 'features', 'for', 'g', 'glossary', 'help', 'how-it-works', 'integrations', 'learn', 'login', 'marketing', 'mfa', 'migrate', 'mobile', 'onboarding', 'ops', 'p', 'pricing', 'privacy', 'promise', 'pwa-icon', 'r', 'research', 'security', 'signup', 'site-map', 'solutions', 'staff', 'status', 'support', 'terms', 'tools', 'u', 'uk', 'w', 'waitlist', 'wix' );
 
 /**
  * What the widget can show, keyed by its data-junocal-view value.
@@ -71,25 +71,110 @@ function junocal_booking_parse_studio( $value ) {
 }
 
 /**
+ * Booking page tabs, in the booking page's default order.
+ *
+ * @return array<string, string>
+ */
+function junocal_booking_sections() {
+	return array(
+		'schedule'     => __( 'Classes', 'junocal-booking' ),
+		'appointments' => __( 'Appointments', 'junocal-booking' ),
+		'courses'      => __( 'Courses', 'junocal-booking' ),
+		'pricing'      => __( 'Plans & packs', 'junocal-booking' ),
+		'store'        => __( 'Shop', 'junocal-booking' ),
+		'about'        => __( 'About', 'junocal-booking' ),
+	);
+}
+
+/**
+ * A six-digit hex colour, or '' for anything else. Three-digit colours are expanded.
+ *
+ * @param mixed $value A colour from the block or shortcode.
+ * @return string
+ */
+function junocal_booking_hex_color( $value ) {
+	$value = is_string( $value ) ? strtolower( trim( $value ) ) : '';
+	if ( preg_match( '/^#([0-9a-f])([0-9a-f])([0-9a-f])$/', $value, $match ) ) {
+		$value = '#' . $match[1] . $match[1] . $match[2] . $match[2] . $match[3] . $match[3];
+	}
+
+	return preg_match( '/^#[0-9a-f]{6}$/', $value ) ? $value : '';
+}
+
+/**
+ * Picks an allowed value, or the default.
+ *
+ * @param array  $args    Raw attributes.
+ * @param string $key     Attribute name.
+ * @param array  $allowed Allowed values; the first is the default.
+ * @return string
+ */
+function junocal_booking_choice( $args, $key, $allowed ) {
+	return isset( $args[ $key ] ) && is_string( $args[ $key ] ) && in_array( $args[ $key ], $allowed, true ) ? $args[ $key ] : $allowed[0];
+}
+
+/**
  * Normalises block attributes or shortcode attributes, the way widget.js reads them.
  *
+ * Block attributes use camelCase (showName, pageLayout, combined); the
+ * shortcode uses the embed code's names (header, sections, catalog).
+ *
  * @param array $args Raw attributes.
- * @return array{studio: string, invalid: bool, view: string, days: int, theme: string, navigation: string}
+ * @return array<string, mixed>
  */
 function junocal_booking_embed_options( $args ) {
 	$args      = is_array( $args ) ? $args : array();
 	$requested = isset( $args['studio'] ) && is_scalar( $args['studio'] ) ? trim( (string) $args['studio'] ) : '';
 	$studio    = '' === $requested ? junocal_booking_get_settings()['studio'] : junocal_booking_parse_studio( $requested );
 	$view      = isset( $args['view'] ) && is_string( $args['view'] ) ? $args['view'] : '';
+	$view      = array_key_exists( $view, junocal_booking_views() ) ? $view : 'booking';
 	$days      = isset( $args['days'] ) && is_numeric( $args['days'] ) ? (int) $args['days'] : 7;
+
+	$background = isset( $args['background'] ) && 'transparent' === $args['background'] ? 'transparent' : junocal_booking_hex_color( isset( $args['background'] ) ? $args['background'] : '' );
+	$show_name  = ( isset( $args['showName'] ) && true === $args['showName'] ) || ( isset( $args['header'] ) && 'show' === $args['header'] );
+
+	// Booking page tabs: the block's "Customise this embed" choice, or a
+	// shortcode that lists its sections.
+	$sections = array();
+	$start    = '';
+	$combined = false;
+	$custom   = 'booking' === $view && (
+		( isset( $args['pageLayout'] ) && 'custom' === $args['pageLayout'] )
+		|| ( ! isset( $args['pageLayout'] ) && isset( $args['sections'] ) && is_string( $args['sections'] ) && '' !== trim( $args['sections'] ) )
+	);
+	if ( $custom ) {
+		$combined = isset( $args['combined'] ) ? (bool) $args['combined'] : ( isset( $args['catalog'] ) && 'unified' === $args['catalog'] );
+		$allowed  = array_keys( junocal_booking_sections() );
+		$wanted   = isset( $args['sections'] ) && is_string( $args['sections'] ) ? explode( ',', strtolower( $args['sections'] ) ) : array();
+		foreach ( $wanted as $section ) {
+			$section = trim( $section );
+			if ( in_array( $section, $allowed, true ) && ! in_array( $section, $sections, true ) && ! ( $combined && 'courses' === $section ) ) {
+				$sections[] = $section;
+			}
+		}
+		if ( empty( $sections ) ) {
+			$sections = array( 'schedule', 'pricing', 'appointments', 'store' );
+		}
+		$start = isset( $args['start'] ) && is_string( $args['start'] ) && in_array( $args['start'], $sections, true ) ? $args['start'] : $sections[0];
+	}
 
 	return array(
 		'studio'     => $studio,
 		'invalid'    => '' !== $requested && '' === $studio,
-		'view'       => array_key_exists( $view, junocal_booking_views() ) ? $view : 'booking',
+		'view'       => $view,
 		'days'       => min( max( $days, 1 ), 30 ),
 		'theme'      => isset( $args['theme'] ) && 'dark' === $args['theme'] ? 'dark' : 'light',
 		'navigation' => isset( $args['navigation'] ) && 'same-tab' === $args['navigation'] ? 'same-tab' : 'new-tab',
+		'header'     => $show_name ? 'show' : 'hide',
+		'layout'     => junocal_booking_choice( $args, 'layout', array( 'list', 'cards' ) ),
+		'density'    => junocal_booking_choice( $args, 'density', array( 'comfortable', 'compact' ) ),
+		'radius'     => junocal_booking_choice( $args, 'radius', array( 'soft', 'square', 'round' ) ),
+		'font'       => junocal_booking_choice( $args, 'font', array( 'sans', 'serif' ) ),
+		'background' => $background,
+		'accent'     => junocal_booking_hex_color( isset( $args['accent'] ) ? $args['accent'] : '' ),
+		'sections'   => implode( ',', $sections ),
+		'start'      => $start,
+		'catalog'    => $custom && $combined ? 'unified' : '',
 	);
 }
 
@@ -119,9 +204,31 @@ function junocal_booking_embed_markup( $args ) {
 	if ( 'schedule' === $options['view'] && 7 !== $options['days'] ) {
 		$attributes['data-junocal-days'] = (string) $options['days'];
 	}
-	$attributes['data-junocal-header']     = 'hide';
+	$attributes['data-junocal-header'] = $options['header'];
+	// Layout and spacing apply to single sections, not the full booking page.
+	$full_page = in_array( $options['view'], array( 'booking', 'appointments' ), true );
+	$defaults  = array(
+		'layout'     => $full_page ? $options['layout'] : 'list',
+		'density'    => $full_page ? $options['density'] : 'comfortable',
+		'radius'     => 'soft',
+		'font'       => 'sans',
+		'background' => '',
+		'accent'     => '',
+	);
+	foreach ( $defaults as $key => $default ) {
+		if ( $options[ $key ] !== $default ) {
+			$attributes[ 'data-junocal-' . $key ] = $options[ $key ];
+		}
+	}
 	$attributes['data-junocal-navigation'] = $options['navigation'];
-	// Lets widget.js apply WordPress's display rules. It changes nothing today.
+	if ( '' !== $options['sections'] ) {
+		$attributes['data-junocal-sections'] = $options['sections'];
+		$attributes['data-junocal-start']    = $options['start'];
+		if ( '' !== $options['catalog'] ) {
+			$attributes['data-junocal-catalog'] = $options['catalog'];
+		}
+	}
+	// Lets widget.js apply WordPress's display rules and tells Junocal the widget came from this plugin.
 	$attributes['data-junocal-host'] = 'wordpress'; // phpcs:ignore WordPress.WP.CapitalPDangit.MisspelledInText -- A lowercase attribute value, not prose.
 
 	$attribute_html = '';
@@ -135,10 +242,13 @@ function junocal_booking_embed_markup( $args ) {
 		/* translators: %s: the site's name. */
 		: sprintf( __( 'Book %s online', 'junocal-booking' ), $site_name );
 
-	$html = sprintf(
-		'<div%1$s><a data-junocal-fallback href="%2$s">%3$s</a></div>',
+	// Like the embed page's code, the fallback link follows the navigation choice.
+	$target = 'new-tab' === $options['navigation'] ? ' target="_blank" rel="noopener"' : '';
+	$html   = sprintf(
+		'<div%1$s><a data-junocal-fallback href="%2$s"%3$s>%4$s</a></div>',
 		$attribute_html,
 		esc_url( JUNOCAL_BOOKING_ORIGIN . '/' . $options['studio'] ),
+		$target,
 		esc_html( $label )
 	);
 
@@ -148,11 +258,11 @@ function junocal_booking_embed_markup( $args ) {
 	if ( junocal_booking_get_settings()['credit'] ) {
 		$html .= sprintf(
 			'<p data-junocal-credit style="%1$s">%2$s</p>',
-			esc_attr( 'margin:8px 0 0;font:12px/1.5 system-ui,sans-serif;text-align:right;color:#5F6368' ),
+			esc_attr( 'margin:8px 0 0;font:12px/1.5 system-ui,sans-serif;text-align:center;color:#5F6368' ),
 			sprintf(
 				/* translators: %s: a link to junocal.com reading "Junocal". */
 				esc_html__( 'Online booking by %s', 'junocal-booking' ),
-				sprintf( '<a href="%1$s" style="%2$s">Junocal</a>', esc_url( JUNOCAL_BOOKING_ORIGIN ), esc_attr( 'color:#151719' ) )
+				sprintf( '<a href="%1$s" target="_blank" rel="noopener" style="%2$s">Junocal</a>', esc_url( JUNOCAL_BOOKING_ORIGIN ), esc_attr( 'color:#151719' ) )
 			)
 		);
 	}
@@ -175,7 +285,11 @@ function junocal_booking_setup_hint( $invalid ) {
 		? __( 'Junocal Booking: this widget’s link isn’t a Junocal booking link. Use a link like https://junocal.com/your-page.', 'junocal-booking' )
 		: __( 'Junocal Booking: add your Junocal booking link under Settings → Junocal Booking.', 'junocal-booking' );
 
-	return '<p class="junocal-booking-setup">' . esc_html( $message ) . '</p>';
+	return sprintf(
+		'<p class="junocal-booking-setup" style="%1$s">%2$s</p>',
+		esc_attr( 'padding:12px 16px;border:1px dashed #949494;border-radius:4px;font:14px/1.5 system-ui,sans-serif;color:#1e1e1e;background:#f6f7f7' ),
+		esc_html( $message )
+	);
 }
 
 /**
@@ -204,6 +318,16 @@ function junocal_booking_shortcode( $atts ) {
 			'days'       => '7',
 			'theme'      => 'light',
 			'navigation' => 'new-tab',
+			'header'     => 'hide',
+			'layout'     => 'list',
+			'density'    => 'comfortable',
+			'radius'     => 'soft',
+			'font'       => 'sans',
+			'background' => '',
+			'accent'     => '',
+			'sections'   => '',
+			'start'      => '',
+			'catalog'    => '',
 		),
 		$atts,
 		'junocal'

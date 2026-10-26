@@ -2,12 +2,12 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "junocal/booking",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"title": "Junocal Booking",
 	"category": "embed",
 	"icon": "calendar-alt",
 	"description": "Show your Junocal booking page, schedule, courses, packs, memberships, appointments or lead form.",
-	"keywords": [ "booking", "schedule", "classes", "appointments", "yoga", "pilates", "dance", "fitness" ],
+	"keywords": [ "booking", "schedule", "timetable", "classes", "appointments", "class packs", "memberships", "yoga", "pilates", "dance", "fitness" ],
 	"textdomain": "junocal-booking",
 	"attributes": {
 		"studio": {
@@ -32,6 +32,55 @@
 			"type": "string",
 			"enum": [ "new-tab", "same-tab" ],
 			"default": "new-tab"
+		},
+		"showName": {
+			"type": "boolean",
+			"default": false
+		},
+		"layout": {
+			"type": "string",
+			"enum": [ "list", "cards" ],
+			"default": "list"
+		},
+		"density": {
+			"type": "string",
+			"enum": [ "comfortable", "compact" ],
+			"default": "comfortable"
+		},
+		"radius": {
+			"type": "string",
+			"enum": [ "soft", "square", "round" ],
+			"default": "soft"
+		},
+		"font": {
+			"type": "string",
+			"enum": [ "sans", "serif" ],
+			"default": "sans"
+		},
+		"background": {
+			"type": "string",
+			"default": ""
+		},
+		"accent": {
+			"type": "string",
+			"default": ""
+		},
+		"pageLayout": {
+			"type": "string",
+			"enum": [ "follow", "custom" ],
+			"default": "follow"
+		},
+		"sections": {
+			"type": "string",
+			"default": "schedule,pricing,appointments,store"
+		},
+		"combined": {
+			"type": "boolean",
+			"default": true
+		},
+		"start": {
+			"type": "string",
+			"default": "schedule"
 		}
 	},
 	"supports": {
