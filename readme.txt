@@ -4,7 +4,7 @@ Tags: class booking, class schedule, yoga, fitness, dance
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -172,6 +172,9 @@ This plugin shows a booking widget provided by Junocal, so it connects to Junoca
 
 == Changelog ==
 
+= 1.0.4 =
+* Settings → Junocal Booking has a link to leave a review of the plugin on WordPress.org.
+
 = 1.0.3 =
 * Appearance settings left on Default now say so: they follow your Junocal booking page theme, if you've chosen one.
 * The plugin's name in your Plugins list matches its directory name.
@@ -191,6 +194,9 @@ This plugin shows a booking widget provided by Junocal, so it connects to Junoca
 * First release: the Junocal Booking block, the `[junocal]` shortcode and the settings page.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+A small settings page update. Existing widgets look the same.
 
 = 1.0.3 =
 Clearer Appearance settings. Existing widgets look the same.

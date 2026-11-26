@@ -266,6 +266,15 @@ function junocal_booking_render_settings_page() {
 				<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'junocal-booking' ); ?></span>
 			</a>
 		</p>
+
+		<?php // The same words for every site, with no tracking, offer or star rating (WordPress.org guidelines 7, 9 and 11). ?>
+		<p>
+			<?php esc_html_e( 'Reviews help other studio owners choose a booking plugin.', 'junocal-booking' ); ?>
+			<a href="https://wordpress.org/support/plugin/junocal-booking/reviews/#new-post" target="_blank" rel="noopener noreferrer">
+				<?php esc_html_e( 'Leave a review on WordPress.org', 'junocal-booking' ); ?>
+				<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'junocal-booking' ); ?></span>
+			</a>
+		</p>
 	</div>
 	<?php
 }
