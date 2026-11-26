@@ -400,6 +400,7 @@
 			el(
 				PanelBody,
 				{ title: __( 'Appearance', 'junocal-booking' ), initialOpen: false },
+				el( 'p', { className: 'components-base-control__help junocal-booking-appearance-help' }, __( 'Anything left on Default follows your Junocal booking page theme, if you have chosen one.', 'junocal-booking' ) ),
 				el( SelectControl, Object.assign( {}, field, {
 					label: __( 'Theme', 'junocal-booking' ),
 					value: attributes.theme,
@@ -439,7 +440,7 @@
 					label: __( 'Corners', 'junocal-booking' ),
 					value: attributes.radius,
 					options: [
-						{ value: 'soft', label: __( 'Soft', 'junocal-booking' ) },
+						{ value: 'soft', label: __( 'Default', 'junocal-booking' ) },
 						{ value: 'square', label: __( 'Square', 'junocal-booking' ) },
 						{ value: 'round', label: __( 'Rounded', 'junocal-booking' ) },
 					],
@@ -449,7 +450,7 @@
 					label: __( 'Font style', 'junocal-booking' ),
 					value: attributes.font,
 					options: [
-						{ value: 'sans', label: __( 'Sans serif', 'junocal-booking' ) },
+						{ value: 'sans', label: __( 'Default', 'junocal-booking' ) },
 						{ value: 'serif', label: __( 'Serif', 'junocal-booking' ) },
 					],
 					onChange: ( value ) => setAttributes( { font: value } ),
@@ -458,7 +459,7 @@
 					label: __( 'Background', 'junocal-booking' ),
 					mode: backgroundMode,
 					modes: [
-						{ value: 'default', label: __( 'Match theme', 'junocal-booking' ) },
+						{ value: 'default', label: __( 'Default', 'junocal-booking' ) },
 						{ value: 'transparent', label: __( 'Transparent', 'junocal-booking' ) },
 						{ value: 'custom', label: __( 'Custom colour', 'junocal-booking' ) },
 					],

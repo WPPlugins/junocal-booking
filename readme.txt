@@ -4,7 +4,7 @@ Tags: class booking, class schedule, yoga, fitness, dance
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,7 @@ There's no code to paste. Add the Junocal Booking block, or the `[junocal]` shor
 
 * **Yoga studios:** weekly classes, intro offers, class packs, memberships students can pause, and teacher training sold as a course.
 * **Pilates and barre studios:** clients pick their reformer or their spot at the barre, with drop-ins, packs and memberships, plus privates and duets.
-* **Dance studios and schools:** term courses, kids' classes booked by parents, and adult drop-ins with class packs.
+* **Dance studios and schools:** term courses, kids' classes booked by parents, partner classes where dancers choose Leader or Follower, and adult drop-ins with class packs.
 * **Fitness studios and gyms:** spin, HIIT and strength classes where members pick a bike or station, with intro offers, memberships and waitlists.
 * **Personal trainers:** 1:1 and small-group sessions, session packs and coaching memberships.
 * **Music teachers and schools:** weekly lessons, term enrollment and lesson packs.
@@ -31,7 +31,7 @@ It works the same for one instructor with a weekly class and for a studio with s
 
 = What you can show =
 
-* **Full booking page:** everything you offer, with a shared cart.
+* **Full booking page:** everything you offer, with a shared cart. Its Shop tab sells gift cards and recorded classes.
 * **Class schedule:** a timetable of upcoming classes, 1 to 30 days ahead, with live booking and waitlists.
 * **Courses:** courses and programs open for enrollment.
 * **Class packs** and **memberships,** with prices and purchase buttons.
@@ -42,7 +42,7 @@ It works the same for one instructor with a weekly class and for a studio with s
 
 1. Add your booking link under Settings → Junocal Booking.
 2. Add the Junocal Booking block to a page and choose what to show. The editor shows a live preview of your widget as you change its settings. In the classic editor or a widget area, use the `[junocal]` shortcode.
-3. Match it to your site under Appearance: button colour, background, corners, font, list or cards, and whether your studio name shows. For the full booking page, you can choose its tabs and which one opens first.
+3. Match it to your site under Appearance: button colour, background, corners, font, list or cards, and whether your studio name shows. Anything left on Default follows your Junocal booking page theme. For the full booking page, you can choose its tabs and which one opens first.
 
 The widget follows your Junocal settings, so prices, availability, booking rules and branding stay in one place. Each widget also includes a plain booking link that search engines can read and that works without JavaScript.
 
@@ -67,8 +67,8 @@ You need a Junocal account. [Try Studio free for 14 days](https://junocal.com/si
 * `navigation`: new-tab (the default) opens checkout in a new tab. same-tab continues in the same tab.
 * `header`: hide (the default) or show, to show your studio name above the widget.
 * `layout` and `density`: for a single section, list or cards, and comfortable or compact.
-* `radius`: soft (the default), square or round corners. `font`: sans or serif.
-* `accent` and `background`: a button colour and a background colour as hex, such as `#1F5A43`. The background can also be `transparent`.
+* `radius`: square or round corners. `font`: serif. Leave them out to follow your booking page theme, or soft corners and a sans serif font without one.
+* `accent` and `background`: a button colour and a background colour as hex, such as `#1F5A43`. The background can also be `transparent`. Leave them out to follow your booking page theme or studio colours.
 * `sections`, `start` and `catalog`: for the full booking page, which tabs to show in order (schedule, appointments, courses, pricing, store, about), which one opens first, and `catalog="unified"` to show classes and courses together.
 
 Examples: `[junocal view="schedule" days="14" theme="dark"]` and `[junocal view="packs" layout="cards" accent="#1F5A43"]`
@@ -106,6 +106,10 @@ Yes. Choose Courses to list the courses and programs open for enrollment. Client
 = Can parents book classes for their children? =
 
 Yes. A parent books each child from one account, and every booking names the child.
+
+= Does the widget match my Junocal booking page theme? =
+
+Yes. If you've chosen a booking page theme in Junocal, the widget uses its colours, corners and fonts. Anything you choose under Appearance in the block takes priority.
 
 = Does it work with Elementor? =
 
@@ -168,6 +172,10 @@ This plugin shows a booking widget provided by Junocal, so it connects to Junoca
 
 == Changelog ==
 
+= 1.0.3 =
+* Appearance settings left on Default now say so: they follow your Junocal booking page theme, if you've chosen one.
+* The plugin's name in your Plugins list matches its directory name.
+
 = 1.0.2 =
 * The block shows a live preview of your widget in the editor, updating as you change its settings.
 * New Appearance settings: button colour, background, corners, font style, list or cards, spacing and showing your studio name. The shortcode takes the same options.
@@ -183,6 +191,9 @@ This plugin shows a booking widget provided by Junocal, so it connects to Junoca
 * First release: the Junocal Booking block, the `[junocal]` shortcode and the settings page.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Clearer Appearance settings. Existing widgets look the same.
 
 = 1.0.2 =
 Adds a live preview in the editor, appearance settings and booking page tab choices. Existing widgets look the same until you change them.

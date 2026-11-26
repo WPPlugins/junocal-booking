@@ -85,3 +85,7 @@
 .junocal-booking-sections__move {
 	display: inline-flex;
 }
+
+.junocal-booking-appearance-help {
+	margin: 0 0 16px;
+}

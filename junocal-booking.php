@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       Junocal Booking
+ * Plugin Name:       Junocal Booking – Class Schedule for Solo Instructors and Studios
  * Description:       Add your Junocal booking page, class schedule, courses, packs, memberships, appointments or lead form to any page with a block or the [junocal] shortcode.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Junocal Team
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JUNOCAL_BOOKING_VERSION', '1.0.2' );
+define( 'JUNOCAL_BOOKING_VERSION', '1.0.3' );
 define( 'JUNOCAL_BOOKING_FILE', __FILE__ );
 define( 'JUNOCAL_BOOKING_ORIGIN', 'https://junocal.com' );
 

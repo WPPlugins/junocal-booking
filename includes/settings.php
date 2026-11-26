@@ -239,11 +239,11 @@ function junocal_booking_render_settings_page() {
 				</tr>
 				<tr>
 					<td><code>radius</code>, <code>font</code></td>
-					<td><?php esc_html_e( 'Corners: soft (default), square or round. Font: sans (default) or serif.', 'junocal-booking' ); ?></td>
+					<td><?php esc_html_e( 'Corners: square or round. Font: serif. Leave them out to follow your booking page theme, or soft corners and a sans serif font without one.', 'junocal-booking' ); ?></td>
 				</tr>
 				<tr>
 					<td><code>accent</code>, <code>background</code></td>
-					<td><?php esc_html_e( 'A button colour and a background colour as hex, like #1F5A43. The background can also be transparent. Leave them out to use your studio colours.', 'junocal-booking' ); ?></td>
+					<td><?php esc_html_e( 'A button colour and a background colour as hex, like #1F5A43. The background can also be transparent. Leave them out to follow your booking page theme or studio colours.', 'junocal-booking' ); ?></td>
 				</tr>
 				<tr>
 					<td><code>sections</code>, <code>start</code>, <code>catalog</code></td>
