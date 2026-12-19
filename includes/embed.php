@@ -162,6 +162,7 @@ function junocal_booking_embed_options( $args ) {
 		'studio'     => $studio,
 		'invalid'    => '' !== $requested && '' === $studio,
 		'view'       => $view,
+		'timetable'  => 'schedule' === $view && isset( $args['display'] ) && 'timetable' === $args['display'],
 		'days'       => min( max( $days, 1 ), 30 ),
 		'theme'      => isset( $args['theme'] ) && 'dark' === $args['theme'] ? 'dark' : 'light',
 		'navigation' => isset( $args['navigation'] ) && 'same-tab' === $args['navigation'] ? 'same-tab' : 'new-tab',
@@ -220,7 +221,12 @@ function junocal_booking_embed_markup( $args ) {
 			$attributes[ 'data-junocal-' . $key ] = $options[ $key ];
 		}
 	}
-	$attributes['data-junocal-navigation'] = $options['navigation'];
+	if ( $options['timetable'] ) {
+		$attributes['data-junocal-display'] = 'timetable';
+		unset( $attributes['data-junocal-accent'] );
+	} else {
+		$attributes['data-junocal-navigation'] = $options['navigation'];
+	}
 	if ( '' !== $options['sections'] ) {
 		$attributes['data-junocal-sections'] = $options['sections'];
 		$attributes['data-junocal-start']    = $options['start'];
@@ -244,10 +250,16 @@ function junocal_booking_embed_markup( $args ) {
 
 	// Like the embed page's code, the fallback link follows the navigation choice.
 	$target = 'new-tab' === $options['navigation'] ? ' target="_blank" rel="noopener"' : '';
-	$html   = sprintf(
+	$url    = JUNOCAL_BOOKING_ORIGIN . '/' . $options['studio'];
+	if ( $options['timetable'] ) {
+		$url    = JUNOCAL_BOOKING_ORIGIN . '/embed/' . $options['studio'] . '/schedule?display=timetable&days=' . $options['days'];
+		$target = '';
+		$label  = __( 'View timetable', 'junocal-booking' );
+	}
+	$html = sprintf(
 		'<div%1$s><a data-junocal-fallback href="%2$s"%3$s>%4$s</a></div>',
 		$attribute_html,
-		esc_url( JUNOCAL_BOOKING_ORIGIN . '/' . $options['studio'] ),
+		esc_url( $url ),
 		$target,
 		esc_html( $label )
 	);
@@ -261,7 +273,7 @@ function junocal_booking_embed_markup( $args ) {
 			esc_attr( 'margin:8px 0 0;font:12px/1.5 system-ui,sans-serif;text-align:center;color:#5F6368' ),
 			sprintf(
 				/* translators: %s: a link to junocal.com reading "Junocal". */
-				esc_html__( 'Online booking by %s', 'junocal-booking' ),
+				$options['timetable'] ? esc_html__( 'Timetable by %s', 'junocal-booking' ) : esc_html__( 'Online booking by %s', 'junocal-booking' ),
 				sprintf( '<a href="%1$s" target="_blank" rel="noopener" style="%2$s">Junocal</a>', esc_url( JUNOCAL_BOOKING_ORIGIN ), esc_attr( 'color:#151719' ) )
 			)
 		);
@@ -316,6 +328,7 @@ function junocal_booking_shortcode( $atts ) {
 			'studio'     => '',
 			'view'       => 'booking',
 			'days'       => '7',
+			'display'    => 'book',
 			'theme'      => 'light',
 			'navigation' => 'new-tab',
 			'header'     => 'hide',

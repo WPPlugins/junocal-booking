@@ -94,6 +94,10 @@
 		return /^#[0-9a-f]{6}$/.test( color ) ? color : '';
 	}
 
+	function timetableOnly( attributes ) {
+		return attributes.view === 'schedule' && attributes.display === 'timetable';
+	}
+
 	function sectionList( attributes ) {
 		const allowed = SECTIONS.map( ( item ) => item.value );
 		const list = [];
@@ -116,6 +120,9 @@
 		const query = [];
 		const add = ( key, value ) => query.push( key + '=' + encodeURIComponent( value ) );
 		if ( view === 'schedule' ) {
+			if ( attributes.display === 'timetable' ) {
+				add( 'display', 'timetable' );
+			}
 			add( 'days', Math.min( Math.max( attributes.days || 7, 1 ), 30 ) );
 		}
 		if ( attributes.theme === 'dark' ) {
@@ -124,7 +131,7 @@
 		if ( data.credit ) {
 			add( 'credit', 'host' );
 		}
-		if ( attributes.navigation === 'new-tab' || fullPage ) {
+		if ( ! timetableOnly( attributes ) && ( attributes.navigation === 'new-tab' || fullPage ) ) {
 			add( 'navigation', attributes.navigation );
 		}
 		add( 'header', attributes.showName ? 'show' : 'hide' );
@@ -144,7 +151,7 @@
 		if ( background ) {
 			add( 'background', background );
 		}
-		if ( hexColor( attributes.accent ) ) {
+		if ( ! timetableOnly( attributes ) && hexColor( attributes.accent ) ) {
 			add( 'accent', hexColor( attributes.accent ) );
 		}
 		if ( view === 'booking' && attributes.pageLayout === 'custom' ) {
@@ -349,6 +356,17 @@
 					onChange: ( value ) => setAttributes( { view: value } ),
 				} ) ),
 				attributes.view === 'schedule' &&
+					el( SelectControl, Object.assign( {}, field, {
+						label: __( 'Schedule type', 'junocal-booking' ),
+						value: attributes.display || 'book',
+						options: [
+							{ value: 'book', label: __( 'With booking', 'junocal-booking' ) },
+							{ value: 'timetable', label: __( 'Timetable only', 'junocal-booking' ) },
+						],
+						help: timetableOnly( attributes ) ? __( 'Booking and waitlist buttons are hidden on this widget only.', 'junocal-booking' ) : undefined,
+						onChange: ( value ) => setAttributes( { display: value } ),
+					} ) ),
+				attributes.view === 'schedule' &&
 					el( RangeControl, Object.assign( {}, field, {
 						label: __( 'Days of classes', 'junocal-booking' ),
 						min: 1,
@@ -356,7 +374,7 @@
 						value: attributes.days,
 						onChange: ( value ) => setAttributes( { days: value || 7 } ),
 					} ) ),
-				el( SelectControl, Object.assign( {}, field, {
+				! timetableOnly( attributes ) && el( SelectControl, Object.assign( {}, field, {
 					label: __( 'When clients book', 'junocal-booking' ),
 					value: attributes.navigation,
 					options: [
@@ -468,7 +486,7 @@
 					onMode: ( value ) => setAttributes( { background: value === 'transparent' ? 'transparent' : value === 'custom' ? hexColor( attributes.background ) || '#ffffff' : '' } ),
 					onColor: ( value ) => setAttributes( { background: value || '#ffffff' } ),
 				} ),
-				el( ColorChoice, {
+				! timetableOnly( attributes ) && el( ColorChoice, {
 					label: __( 'Button colour', 'junocal-booking' ),
 					mode: accentMode,
 					modes: [
@@ -521,7 +539,7 @@
 	// Separate inserter entries, so searching for "schedule" or "class packs"
 	// finds the right widget straight away.
 	[
-		{ name: 'schedule', title: __( 'Junocal Schedule', 'junocal-booking' ), description: __( 'Your upcoming classes, bookable from this page.', 'junocal-booking' ), keywords: [ 'timetable', 'classes' ] },
+		{ name: 'schedule', title: __( 'Junocal Schedule', 'junocal-booking' ), description: __( 'Show your upcoming classes with or without booking buttons.', 'junocal-booking' ), keywords: [ 'timetable', 'classes' ] },
 		{ name: 'courses', title: __( 'Junocal Courses', 'junocal-booking' ), description: __( 'Your term courses and workshops.', 'junocal-booking' ), keywords: [ 'term', 'workshop' ] },
 		{ name: 'packs', title: __( 'Junocal Class Packs', 'junocal-booking' ), description: __( 'Class packs clients can buy online.', 'junocal-booking' ), keywords: [ 'credits', 'pass' ] },
 		{ name: 'memberships', title: __( 'Junocal Memberships', 'junocal-booking' ), description: __( 'Memberships clients can join online.', 'junocal-booking' ), keywords: [ 'subscription', 'unlimited' ] },

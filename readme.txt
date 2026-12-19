@@ -4,7 +4,7 @@ Tags: class booking, class schedule, yoga, fitness, dance
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,13 +65,14 @@ You need a Junocal account. [Try Studio free for 14 days](https://junocal.com/si
 * `days`: for the schedule, how many days to show, from 1 to 30. The default is 7.
 * `theme`: light or dark.
 * `navigation`: new-tab (the default) opens checkout in a new tab. same-tab continues in the same tab.
+* `display`: for Schedule, choose `timetable` to show dates and class filters without booking links. Existing widgets accept bookings as before. In the block, choose Schedule → Schedule type → Timetable only.
 * `header`: hide (the default) or show, to show your studio name above the widget.
 * `layout` and `density`: for a single section, list or cards, and comfortable or compact.
 * `radius`: square or round corners. `font`: serif. Leave them out to follow your booking page theme, or soft corners and a sans serif font without one.
 * `accent` and `background`: a button colour and a background colour as hex, such as `#1F5A43`. The background can also be `transparent`. Leave them out to follow your booking page theme or studio colours.
 * `sections`, `start` and `catalog`: for the full booking page, which tabs to show in order (schedule, appointments, courses, pricing, store, about), which one opens first, and `catalog="unified"` to show classes and courses together.
 
-Examples: `[junocal view="schedule" days="14" theme="dark"]` and `[junocal view="packs" layout="cards" accent="#1F5A43"]`
+Examples: `[junocal view="schedule" display="timetable"]`, `[junocal view="schedule" days="14" theme="dark"]` and `[junocal view="packs" layout="cards" accent="#1F5A43"]`
 
 == Frequently Asked Questions ==
 
@@ -172,6 +173,9 @@ This plugin shows a booking widget provided by Junocal, so it connects to Junoca
 
 == Changelog ==
 
+= 1.0.5 =
+* Schedule blocks and shortcodes can show a timetable without booking or waitlist links.
+
 = 1.0.4 =
 * Settings → Junocal Booking has a link to leave a review of the plugin on WordPress.org.
 
@@ -194,6 +198,9 @@ This plugin shows a booking widget provided by Junocal, so it connects to Junoca
 * First release: the Junocal Booking block, the `[junocal]` shortcode and the settings page.
 
 == Upgrade Notice ==
+
+= 1.0.5 =
+Choose Timetable only in your Schedule block to hide booking links on that widget. Existing widgets stay unchanged.
 
 = 1.0.4 =
 A small settings page update. Existing widgets look the same.
